@@ -1,0 +1,112 @@
+module alu_1bit (
+    input  a, b, less, carry_in, b_inv,
+    input  [1:0] sel,
+    output result, carry_out, set
+);
+    wire b_m;
+    assign b_m       = b_inv ? ~b : b;                            // B / B' MUX
+    assign set       = a ^ b_m ^ carry_in;                        // adder sum
+    assign carry_out = (a & b_m) | (a & carry_in) | (b_m & carry_in);
+
+    assign result = (sel == 2'b00) ? (a & b_m) :                  // AND
+                    (sel == 2'b01) ? (a | b_m) :                  // OR
+                    (sel == 2'b10) ? set       :                  // ADD / SUB
+                                     less;                        // SLT
+endmodule
+module alu_4bit (
+    input  [3:0] A, B,
+    input  b_inv, carry_in,
+    input  [1:0] sel,
+    output [3:0] result,
+    output CF, SF, ZF, OF
+);
+    wire c1, c2, c3, c4;       // carries between stages
+    wire set3;                 // sum bit of the MSB stage
+    wire ovf_raw, slt_bit, arith;
+
+    assign ovf_raw = c3 ^ c4;          // overflow of A - B or A + B
+    assign slt_bit = set3 ^ ovf_raw;   // correct signed "A < B"
+
+   
+    alu_1bit U0 (.a(A[0]), .b(B[0]), .less(slt_bit), .carry_in(carry_in),
+                 .b_inv(b_inv), .sel(sel), .result(result[0]),
+                 .carry_out(c1), .set());
+
+    alu_1bit U1 (.a(A[1]), .b(B[1]), .less(1'b0), .carry_in(c1),
+                 .b_inv(b_inv), .sel(sel), .result(result[1]),
+                 .carry_out(c2), .set());
+
+    alu_1bit U2 (.a(A[2]), .b(B[2]), .less(1'b0), .carry_in(c2),
+                 .b_inv(b_inv), .sel(sel), .result(result[2]),
+                 .carry_out(c3), .set());
+
+    alu_1bit U3 (.a(A[3]), .b(B[3]), .less(1'b0), .carry_in(c3),
+                 .b_inv(b_inv), .sel(sel), .result(result[3]),
+                 .carry_out(c4), .set(set3));
+
+   
+    assign arith = (sel == 2'b10);     // ADD / SUB selected
+
+    assign CF = arith & c4;            // carry out of the MSB
+    assign OF = arith & ovf_raw;       // c3 XOR c4
+    assign SF = result[3];             // sign of result
+    assign ZF = ~(|result);            // 1 when result is 0000
+endmodule
+`timescale 1ns/1ps
+module tb_alu_4bit;
+    reg  [3:0] A, B;
+    reg  b_inv, carry_in;
+    reg  [1:0] sel;
+    wire [3:0] result;
+    wire CF, SF, ZF, OF;
+
+    alu_4bit DUT (
+        .A(A), .B(B), .b_inv(b_inv), .carry_in(carry_in),
+        .sel(sel), .result(result),
+        .CF(CF), .SF(SF), .ZF(ZF), .OF(OF)
+    );
+
+    initial begin
+        $monitor("t=%0t | sel=%b binv=%b cin=%b A=%b B=%b | result=%b | CF=%b SF=%b ZF=%b OF=%b",
+                 $time, sel, b_inv, carry_in, A, B, result, CF, SF, ZF, OF);
+
+        // ---------- AND ----------                    result  CF SF ZF OF
+        sel = 2'b00; b_inv = 0; carry_in = 0;
+        A = 4'b1100; B = 4'b1010; #10;                // 1000    0  1  0  0
+        A = 4'b1111; B = 4'b0101; #10;                // 0101    0  0  0  0
+        A = 4'b1010; B = 4'b0101; #10;                // 0000    0  0  1  0
+
+        // ---------- OR ----------
+        sel = 2'b01; b_inv = 0; carry_in = 0;
+        A = 4'b0101; B = 4'b0011; #10;                // 0111    0  0  0  0
+        A = 4'b1100; B = 4'b1010; #10;                // 1110    0  1  0  0
+        A = 4'b0000; B = 4'b0000; #10;                // 0000    0  0  1  0
+
+        // ---------- ADD ----------
+        sel = 2'b10; b_inv = 0; carry_in = 0;
+        A = 4'b0011; B = 4'b0010; #10;                // 0101    0  0  0  0
+        A = 4'b0111; B = 4'b0001; #10;                // 1000    0  1  0  1  (7+1 overflow)
+        A = 4'b1111; B = 4'b0001; #10;                // 0000    1  0  1  0  (carry out)
+        A = 4'b1000; B = 4'b1000; #10;                // 0000    1  0  1  1  (-8+-8 overflow)
+        A = 4'b1001; B = 4'b0101; #10;                // 1110    0  1  0  0
+
+        // ---------- SUB (A - B) ----------
+        sel = 2'b10; b_inv = 1; carry_in = 1;
+        A = 4'b0101; B = 4'b0011; #10;                // 0010    1  0  0  0  (5-3=2)
+        A = 4'b0011; B = 4'b0101; #10;                // 1110    0  1  0  0  (3-5=-2, borrow)
+        A = 4'b0100; B = 4'b0100; #10;                // 0000    1  0  1  0  (4-4=0)
+        A = 4'b0111; B = 4'b1000; #10;                // 1111    0  1  0  1  (7-(-8) overflow)
+        A = 4'b1000; B = 4'b0001; #10;                // 0111    1  0  0  1  (-8-1 overflow)
+
+        // ---------- SLT (A < B ? 1 : 0) ----------
+        sel = 2'b11; b_inv = 1; carry_in = 1;
+        A = 4'b0011; B = 4'b0101; #10;                // 0001    0  0  0  0  (3 < 5)
+        A = 4'b0101; B = 4'b0011; #10;                // 0000    0  0  1  0  (5 < 3 false)
+        A = 4'b0100; B = 4'b0100; #10;                // 0000    0  0  1  0  (equal)
+        A = 4'b1110; B = 4'b0001; #10;                // 0001    0  0  0  0  (-2 < 1)
+        A = 4'b0111; B = 4'b1000; #10;                // 0000    0  0  1  0  (7 < -8 false)
+        A = 4'b1000; B = 4'b0001; #10;                // 0001    0  0  0  0  (-8 < 1)
+
+        $stop;
+    end
+endmodule

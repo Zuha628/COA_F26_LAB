@@ -1,0 +1,15 @@
+{D:/CE/sem 5/COA LAB/lab 7/1bitalu.v} {1 {vlog -work work -stats=none {D:/CE/sem 5/COA LAB/lab 7/1bitalu.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module alu_1bit_gate
+-- Compiling module alu_1bit_dataflow
+-- Compiling module alu_1bit_behavioral
+-- Compiling module tb_alu_1bit_gate
+-- Compiling module tb_alu_1bit_dataflow
+-- Compiling module tb_alu_1bit_behavioral
+
+Top level modules:
+	tb_alu_1bit_gate
+	tb_alu_1bit_dataflow
+	tb_alu_1bit_behavioral
+
+} {} {}}

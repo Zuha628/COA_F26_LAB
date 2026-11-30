@@ -1,0 +1,283 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dD:/CE/sem 5/COA LAB/Lab1
+valu_1bit
+Z0 !s110 1791731002
+!i10b 1
+!s100 37U=4aDRikOTPL_1OO:h01
+Ih9Z8hlD8ng`I:oj7hegNU0
+Z1 VDg1SIo80bB@j0V0VzS_@n1
+Z2 dD:/CE/sem 5/COA LAB/lab 7
+Z3 w1791730998
+Z4 8D:/CE/sem 5/COA LAB/lab 7/4bit_alu.v
+Z5 FD:/CE/sem 5/COA LAB/lab 7/4bit_alu.v
+L0 1
+Z6 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z7 !s108 1791731002.000000
+Z8 !s107 D:/CE/sem 5/COA LAB/lab 7/4bit_alu.v|
+Z9 !s90 -reportprogress|300|-work|work|-stats=none|D:/CE/sem 5/COA LAB/lab 7/4bit_alu.v|
+!i113 1
+Z10 o-work work
+Z11 tCvgOpt 0
+valu_1bit_behavioral
+Z12 !s110 1791276362
+!i10b 1
+!s100 1_Oj4PNh2nR^0oLL>X?@S0
+I5VPCOYaYNZZYTAZ`VX>0a0
+R1
+R2
+Z13 w1791276341
+Z14 8D:/CE/sem 5/COA LAB/lab 7/1bitalu.v
+Z15 FD:/CE/sem 5/COA LAB/lab 7/1bitalu.v
+L0 61
+R6
+r1
+!s85 0
+31
+Z16 !s108 1791276362.000000
+Z17 !s107 D:/CE/sem 5/COA LAB/lab 7/1bitalu.v|
+Z18 !s90 -reportprogress|300|-work|work|-stats=none|D:/CE/sem 5/COA LAB/lab 7/1bitalu.v|
+!i113 1
+R10
+R11
+valu_1bit_dataflow
+R12
+!i10b 1
+!s100 MH]P:TC@JFOLA1Zzazgde0
+I9_YHKzO`ZK2cSN`EcF]m]1
+R1
+R2
+R13
+R14
+R15
+L0 41
+R6
+r1
+!s85 0
+31
+R16
+R17
+R18
+!i113 1
+R10
+R11
+valu_1bit_gate
+R12
+!i10b 1
+!s100 cJ24NR:79gTBdD4jgC31B2
+I_I<JT<[YVLIQ>;zz4Lal82
+R1
+R2
+R13
+R14
+R15
+L0 1
+R6
+r1
+!s85 0
+31
+R16
+R17
+R18
+!i113 1
+R10
+R11
+valu_32bit
+Z19 !s110 1791737592
+!i10b 1
+!s100 <;c`kOhl7bRQoLaj584XB3
+IIZPdV]8B^UGjSN251G^QM0
+R1
+R2
+Z20 w1791737514
+Z21 8D:/CE/sem 5/COA LAB/lab 7/32bit_alu.v
+Z22 FD:/CE/sem 5/COA LAB/lab 7/32bit_alu.v
+L0 1
+R6
+r1
+!s85 0
+31
+Z23 !s108 1791737592.000000
+Z24 !s107 D:/CE/sem 5/COA LAB/lab 7/32bit_alu.v|
+Z25 !s90 -reportprogress|300|-work|work|-stats=none|D:/CE/sem 5/COA LAB/lab 7/32bit_alu.v|
+!i113 1
+R10
+R11
+valu_4bit
+R0
+!i10b 1
+!s100 [;RBWXnMVa3z09<?6PLf63
+I@W54lj?E4I`4BK]JaNE=R0
+R1
+R2
+R3
+R4
+R5
+L0 16
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+valu_param
+Z26 !s110 1791735797
+!i10b 1
+!s100 neXfmNb2d2T>i<ifES;670
+IDE>IRVEG6EMY?36V5Q8ko0
+R1
+R2
+Z27 w1791735784
+Z28 8D:/CE/sem 5/COA LAB/lab 7/para_alu.v
+Z29 FD:/CE/sem 5/COA LAB/lab 7/para_alu.v
+L0 2
+R6
+r1
+!s85 0
+31
+Z30 !s108 1791735797.000000
+Z31 !s107 D:/CE/sem 5/COA LAB/lab 7/para_alu.v|
+Z32 !s90 -reportprogress|300|-work|work|-stats=none|D:/CE/sem 5/COA LAB/lab 7/para_alu.v|
+!i113 1
+R10
+R11
+vtb_alu_1bit_behavioral
+R12
+!i10b 1
+!s100 ^XzOfD>X6df4^ceN_eJfe0
+IKSEE0R8zM25Wa9U:3dGP91
+R1
+R2
+R13
+R14
+R15
+L0 201
+R6
+r1
+!s85 0
+31
+R16
+R17
+R18
+!i113 1
+R10
+R11
+vtb_alu_1bit_dataflow
+R12
+!i10b 1
+!s100 <bK6F@2eh3[K7hm`COXLk3
+I_4zm5A`@>chNBIQ:T2cz^1
+R1
+R2
+R13
+R14
+R15
+L0 155
+R6
+r1
+!s85 0
+31
+R16
+R17
+R18
+!i113 1
+R10
+R11
+vtb_alu_1bit_gate
+R12
+!i10b 1
+!s100 oQUf^gi`=`EXVe<EGQjRf2
+IMHWa65W[6XffB>C4o28lA2
+R1
+R2
+R13
+R14
+R15
+L0 104
+R6
+r1
+!s85 0
+31
+R16
+R17
+R18
+!i113 1
+R10
+R11
+vtb_alu_32bit
+R19
+!i10b 1
+!s100 OQoD8FlMEJli^U<4kS6>n0
+Id_4Y`gT9O;8?f8n9e4Q>M2
+R1
+R2
+R20
+R21
+R22
+L0 29
+R6
+r1
+!s85 0
+31
+R23
+R24
+R25
+!i113 1
+R10
+R11
+vtb_alu_4bit
+R0
+!i10b 1
+!s100 <AD:YO><@DWZoFZShGo1B2
+I`X=HPV:`c5aOh:BJ5>dXo2
+R1
+R2
+R3
+R4
+R5
+L0 56
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vtb_alu_param
+R26
+!i10b 1
+!s100 SCiO]?53Xd=N>hc^P1Iz01
+IbSX`1NnF<I]o8FKc0Sgzi0
+R1
+R2
+R27
+R28
+R29
+L0 36
+R6
+r1
+!s85 0
+31
+R30
+R31
+R32
+!i113 1
+R10
+R11
