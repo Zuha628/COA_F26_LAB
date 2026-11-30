@@ -1,0 +1,39 @@
+# Reading C:/intelFPGA/18.1/modelsim_ase/tcl/vsim/pref.tcl
+# OpenFile {D:/CE/sem 5/COA LAB/lab 8/task2.mpf}
+# Loading project task2
+# Compile of autopc.v was successful.
+vsim -gui work.tba_prog_count
+# vsim -gui work.tba_prog_count 
+# Start time: 20:39:49 on Oct 19,2026
+# Loading work.tba_prog_count
+# Loading work.program_counter
+# Loading work.instruc_mem
+add wave -r /*
+run
+# t=0 | pc_out=0 | instruc=00000001
+# t=15 | pc_out=1 | instruc=00000010
+# t=25 | pc_out=2 | instruc=00000011
+# t=35 | pc_out=3 | instruc=00000100
+# t=45 | pc_out=4 | instruc=00000000
+# t=55 | pc_out=5 | instruc=00000000
+# t=65 | pc_out=6 | instruc=00000000
+# t=75 | pc_out=7 | instruc=00000000
+# t=85 | pc_out=8 | instruc=00000000
+# t=95 | pc_out=9 | instruc=00000000
+# t=105 | pc_out=10 | instruc=00000000
+# t=115 | pc_out=11 | instruc=00000000
+# t=125 | pc_out=12 | instruc=00000000
+# t=135 | pc_out=13 | instruc=00000000
+# t=145 | pc_out=14 | instruc=00000000
+# t=155 | pc_out=15 | instruc=00000000
+# t=165 | pc_out=0 | instruc=00000001
+# t=175 | pc_out=1 | instruc=00000010
+# t=185 | pc_out=2 | instruc=00000011
+# t=195 | pc_out=3 | instruc=00000100
+# t=205 | pc_out=4 | instruc=00000000
+# ** Note: $finish    : D:/CE/sem 5/COA LAB/lab 8/autopc.v(72)
+#    Time: 212 ps  Iteration: 0  Instance: /tba_prog_count
+# 1
+# Break in Module tba_prog_count at D:/CE/sem 5/COA LAB/lab 8/autopc.v line 72
+# End time: 20:48:34 on Oct 19,2026, Elapsed time: 0:08:45
+# Errors: 0, Warnings: 0

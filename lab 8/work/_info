@@ -1,0 +1,94 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dD:/CE/sem 5/COA LAB/lab 6(10)
+vinstruc_mem
+Z0 !s110 1792425425
+!i10b 1
+!s100 g^U[FUTh7QD_`MFARFQUk0
+IjX?@[ihW_Ab1<>W_VYkzI2
+Z1 VDg1SIo80bB@j0V0VzS_@n1
+Z2 dD:/CE/sem 5/COA LAB/lab 8
+Z3 w1792425422
+Z4 8D:/CE/sem 5/COA LAB/lab 8/32bitpc_im.v
+Z5 FD:/CE/sem 5/COA LAB/lab 8/32bitpc_im.v
+L0 15
+Z6 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z7 !s108 1792425425.000000
+Z8 !s107 D:/CE/sem 5/COA LAB/lab 8/32bitpc_im.v|
+Z9 !s90 -reportprogress|300|-work|work|-stats=none|D:/CE/sem 5/COA LAB/lab 8/32bitpc_im.v|
+!i113 1
+Z10 o-work work
+Z11 tCvgOpt 0
+vprogram_counter
+R0
+!i10b 1
+!s100 ZN3Age6?2`M8hG449Ba`>0
+IdN>C_AJe9al>PeH;2^e4S1
+R1
+R2
+R3
+R4
+R5
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vtb_prog_count
+R0
+!i10b 1
+!s100 YWTCS_Bh3IHcEoNShSEP]3
+IOPZBaAVR0eD;;X?<ZDSIY0
+R1
+R2
+R3
+R4
+R5
+L0 46
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vtba_prog_count
+!s110 1792424373
+!i10b 1
+!s100 WTS>W<;BZe?eczY1bUajk0
+IYXmdlT<39:14Z1F@8z@YN1
+R1
+R2
+w1792421952
+8D:/CE/sem 5/COA LAB/lab 8/autopc.v
+FD:/CE/sem 5/COA LAB/lab 8/autopc.v
+L0 43
+R6
+r1
+!s85 0
+31
+!s108 1792424373.000000
+!s107 D:/CE/sem 5/COA LAB/lab 8/autopc.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/CE/sem 5/COA LAB/lab 8/autopc.v|
+!i113 1
+R10
+R11
