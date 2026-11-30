@@ -1,0 +1,30 @@
+#-----------------------------------------------------------
+# Vivado v2021.2 (64-bit)
+# SW Build 3367213 on Tue Oct 19 02:48:09 MDT 2021
+# IP Build 3369179 on Thu Oct 21 08:25:16 MDT 2021
+# Start of session at: Sun Oct 25 15:59:28 2026
+# Process ID: 14168
+# Current directory: D:/CE/sem 5/COA LAB/lab 9/task3
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent11952 D:\CE\sem 5\COA LAB\lab 9\task3\task3.xpr
+# Log file: D:/CE/sem 5/COA LAB/lab 9/task3/vivado.log
+# Journal file: D:/CE/sem 5/COA LAB/lab 9/task3\vivado.jou
+# Running On: DESKTOP-1ULGF16, OS: Windows, CPU Frequency: 2611 MHz, CPU Physical cores: 4, Host memory: 16895 MB
+#-----------------------------------------------------------
+start_gui
+open_project {D:/CE/sem 5/COA LAB/lab 9/task3/task3.xpr}
+update_compile_order -fileset sources_1
+file mkdir D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new
+file mkdir D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new
+file mkdir D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new
+file mkdir D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new
+file mkdir D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+file mkdir D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new
+file mkdir {D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new}
+close [ open {D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new/tb_reg32file.v} w ]
+add_files -fileset sim_1 {{D:/CE/sem 5/COA LAB/lab 9/task3/task3.srcs/sim_1/new/tb_reg32file.v}}
+update_compile_order -fileset sim_1
+update_compile_order -fileset sim_1
+launch_simulation
+source tb_register_file_rv32_posedge.tcl
+run all
